@@ -81,7 +81,16 @@ html, body { margin: 0; background: #07090a; overflow: hidden; }
       chronological: { title: 'In-<br>universe', sub: 'By stardate' } } },
     xmen: { kicker: 'X-Men', accent: '#8b6cff', glow: '#7a5cff', emblem: 'helix', routes: {
       release: { title: 'Release<br>order', sub: 'As it came out' },
-      chronological: { title: 'Timeline', sub: 'In story order' } } },
+      chronological: { title: 'Timeline', sub: 'In story order' },
+      wolverine: { title: 'Wolverine<br>Saga', sub: 'The mutant journey' },
+      deadpool: { title: 'Deadpool<br>Trilogy', sub: 'The merc with a mouth' },
+      essentials: { title: 'Road to<br>Doomsday', sub: 'The essentials' } } },
+    spiderman: { kicker: 'Spider-Man', accent: '#e62429', glow: '#315dcc', routes: {
+      release: { title: 'Release<br>Order', sub: 'The complete journey' },
+      raimi: { title: 'Raimi<br>Trilogy', sub: 'Tobey Maguire' },
+      webb: { title: 'Webb<br>Duology', sub: 'Andrew Garfield' },
+      spiderverse: { title: 'Spider-<br>Verse', sub: 'Across dimensions' },
+      saga: { title: 'Multiverse<br>Saga', sub: 'Worlds collide' } } },
   };
   const q = new URLSearchParams(location.search);
   const packId = packs[q.get('pack')] ? q.get('pack') : 'mcu';

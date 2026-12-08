@@ -1,10 +1,11 @@
 <script lang="ts">
   import { onDestroy } from 'svelte';
+import { releaseTarget } from './phases';
 
   // Counts down to local midnight at the start of the release date (the viewer's own time zone).
   let { date, title }: { date: string; title: string } = $props();
 
-  const target = $derived(new Date(date + 'T00:00:00').getTime());
+  const target = $derived(releaseTarget(date));
   let now = $state(Date.now());
   const timer = setInterval(() => (now = Date.now()), 1000);
   onDestroy(() => clearInterval(timer));

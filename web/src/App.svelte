@@ -10,6 +10,7 @@
   import Ticker from './lib/Ticker.svelte';
   import Chapter from './lib/Chapter.svelte';
   import Finale from './lib/Finale.svelte';
+  import Milestone from './lib/Milestone.svelte';
   import PackEmblem from './lib/PackEmblem.svelte';
   import FranchisePicker from './lib/FranchisePicker.svelte';
   import FranchiseBar from './lib/FranchiseBar.svelte';
@@ -282,15 +283,33 @@
 
       <section class="board" aria-label="Map">
         {#each chapters as ch, ci (ch.key)}
-          <Chapter index={ci} title={ch.title} nodes={ch.nodes} onselect={(n) => (selected = n)} />
-          <PathMap
-            nodes={ch.nodes}
-            offset={ch.offset}
-            nextUpKey={path.NextUpKey}
-            selectedKey={selected?.Key}
-            continues={ci < chapters.length - 1 || !!path.Finale}
-            onselect={(n) => (selected = n)}
-          />
+          {#if packId === 'spiderman' &&
+               ch.nodes.length === 1 &&
+               ch.nodes[0].Key === 'no-way-home'}
+            <Milestone
+              node={ch.nodes[0]}
+              onselect={(n) => (selected = n)}
+            />
+          {:else}
+            <Chapter
+              index={chapters.slice(0, ci).filter(c =>
+                !(packId === 'spiderman' &&
+                  c.nodes.length === 1 &&
+                  c.nodes[0].Key === 'no-way-home')
+              ).length}
+              title={ch.title}
+              nodes={ch.nodes}
+              onselect={(n) => (selected = n)}
+            />
+            <PathMap
+              nodes={ch.nodes}
+              offset={ch.offset}
+              nextUpKey={path.NextUpKey}
+              selectedKey={selected?.Key}
+              continues={ci < chapters.length - 1 || !!path.Finale}
+              onselect={(n) => (selected = n)}
+            />
+          {/if}
         {/each}
         {#if path.Finale}
           <Finale finale={path.Finale} characters={path.FinaleIntroduces ?? []} />

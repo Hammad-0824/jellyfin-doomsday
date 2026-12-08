@@ -1,13 +1,26 @@
 <script lang="ts">
+  import { onDestroy } from 'svelte';
   import { characterPhotoUrl, curatedArtUrl } from './art';
-  import { daysUntil, formatDate } from './phases';
+  import { daysUntil, formatDate, releaseTarget } from './phases';
   import type { Character, Finale } from './types';
 
-  // Where the road ends: big type, Doom green, and who's waiting there (locked until release).
-  let { finale, characters = [] }: { finale: Finale; characters?: Character[] } = $props();
-  const days = $derived(daysUntil(finale.ReleaseDate));
-  const released = $derived(days <= 0);
+  let { finale, characters = [] }: {
+    finale: Finale;
+    characters?: Character[];
+  } = $props();
+
+  let now = $state(Date.now());
+
+  const timer = setInterval(() => {
+    now = Date.now();
+  }, 1000);
+
+  onDestroy(() => clearInterval(timer));
+
+  const days = $derived(daysUntil(finale.ReleaseDate, now));
+  const released = $derived(now >= releaseTarget(finale.ReleaseDate));
 </script>
+
 
 <section class="finale" class:has-art={!!finale.Backdrop} aria-label="{finale.Title}, {days} days away">
   {#if finale.Backdrop}
@@ -16,7 +29,7 @@
   <p class="kicker">The road ends here</p>
   <p class="title">{finale.Title}</p>
   <p class="when">
-    {#if days > 0}<strong>{days}</strong> {days === 1 ? 'day' : 'days'}{' · '}{/if}In theaters {formatDate(finale.ReleaseDate)}
+    {#if days > 0}<strong>{days}</strong> {days === 1 ? 'day' : 'days'} · {/if}In theaters {formatDate(finale.ReleaseDate)}
   </p>
   {#if characters.length}
     <div class="intro">
